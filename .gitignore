@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Excel output
+*.xlsx
+
+# Invoice images
+invoices/*
+!invoices/.gitkeep
+
+# Generated output
+output/*
+!output/.gitkeep
