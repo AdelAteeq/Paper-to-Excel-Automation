@@ -1,117 +1,69 @@
 # Paper-to-Excel Automation
 
-A Python automation project that extracts invoice data from images and saves structured information into Excel.
+**Domain:** Business Automation · **Status:** Prototype; real-invoice OCR validation pending
 
-## Features
+A Python workflow that extracts invoice numbers, dates and totals from Arabic and English invoice images and saves structured records to Excel.
 
-- OCR using EasyOCR
-- Arabic and English invoice support
-- Extracts invoice number, date, and total amount
-- Validates extracted data before saving
-- Prevents duplicate invoices
-- Automatically saves data to Excel
-- Supports different invoice formats using pattern matching
+## Technologies
 
-## Project Structure
+Python · EasyOCR · OpenCV · OpenPyXL · Regular Expressions
+
+## Architecture
 
 ```text
-Paper-to-Excel-Automation/
-├── main.py
-├── parser.py
-├── test_parser.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── invoices/
-└── output/
+Invoice image → OCR → Parser → Required-field checks
+                             → Duplicate check → Excel
 ```
 
-## How It Works
+The duplicate check compares invoice numbers against existing workbook rows. Records with missing required fields are not saved.
 
-```text
-Invoice Image
-      ↓
-   EasyOCR
-      ↓
-Extracted Text
-      ↓
-    Parser
-      ↓
-  Validation
-      ↓
-Duplicate Check
-      ↓
-    Excel
-```
+## Repository Contents
 
-## Installation
+| File | Purpose |
+| --- | --- |
+| [main.py](main.py) | OCR, validation, duplicate checks and workbook output |
+| [parser.py](parser.py) | Invoice field extraction |
+| [test_parser.py](test_parser.py) | Arabic and English sample parser checks |
+| [ocr_test.py](ocr_test.py) | OCR development test |
+| [requirements.txt](requirements.txt) | Python dependencies |
+| invoices/ | Local input images |
+| output/ | Generated workbook |
 
-Create a virtual environment:
+## Getting Started
 
 ```bash
+git clone https://github.com/AdelAteeq/Paper-to-Excel-Automation.git
+cd Paper-to-Excel-Automation
 python -m venv .venv
 ```
 
-Install the required dependencies:
+Activate the environment (`.venv\Scripts\activate` on Windows or `source .venv/bin/activate` on Linux/macOS), then:
 
 ```bash
 pip install -r requirements.txt
-```
-
-## Usage
-
-Run the program:
-
-```bash
 python main.py
 ```
 
-Enter the path to an invoice image:
+Enter an image path such as `invoices/invoice.jpg`. Accepted records are saved to `output/records.xlsx`.
 
-```text
-invoices/invoice.jpg
-```
-
-The extracted invoice data will automatically be saved to:
-
-```text
-output/records.xlsx
-```
-
-## Testing
-
-Run the parser test:
+## Results & Validation
 
 ```bash
 python test_parser.py
 ```
 
-The parser currently supports Arabic and English invoice formats.
+The current sample script prints extracted fields for Arabic and English examples. It does not contain automated assertions.
 
-## Current Status
+OCR integration, workbook output and basic checks are implemented. Real-invoice OCR accuracy has not yet been established.
 
-- Excel automation: Working
-- Arabic parser: Working
-- English parser: Working
-- Data validation: Working
-- Duplicate detection: Working
-- OCR integration: Implemented
-- Real invoice OCR testing: Pending
+## Limitations & Next Steps
 
-## Future Improvements
+- Add assertion-based tests and representative synthetic invoice fixtures.
+- Measure field-level OCR accuracy and handle confidence scores.
+- Support more layouts, line items, batch processing and better error handling.
+- Improve duplicate identification for invoices from different suppliers.
+- Keep real invoices and financial records out of public repositories.
 
-- Improve Arabic OCR accuracy
-- Extract individual invoice items
-- Support more invoice formats
-- Add OCR confidence scoring
-- Batch process multiple invoices
-- Add a simple user interface
-- Improve error handling
+## Author
 
-## Technologies
-
-- Python
-- EasyOCR
-- OpenCV
-- OpenPyXL
-- Regular Expressions (Regex)
+[Adel Bin Ateeq](https://github.com/AdelAteeq)
